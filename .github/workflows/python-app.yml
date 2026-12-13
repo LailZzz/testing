@@ -1,0 +1,44 @@
+name: Python application
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install flask pytest coverage
+      - name: Run Python
+        run: python 03_coverage/app.py
+      - name: Integration tests
+        run: |
+          cd 04_integration_testing
+          python -m pytest -v
+      - name: Generate Report
+        run: |
+          cd 03_coverage
+          coverage run -m unittest -v
+          coverage xml
+      - name: Check Codecov token
+        id: codecov-token
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+        run: |
+          if [ -n "$CODECOV_TOKEN" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Upload Coverage to Codecov
+        if: steps.codecov-token.outputs.available == 'true'
+        uses: codecov/codecov-action@v5
+        with:
+          files: 03_coverage/coverage.xml
+          token: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: true

@@ -1,0 +1,33 @@
+name: Manual workflow
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "Кого привітати"
+        required: true
+        type: string
+        default: "Executer"
+  schedule:
+    - cron: "30 14 * * 5"  # щоп'ятниці о 14:30 UTC
+
+jobs:
+  name_one:
+    name: Run first Job
+    runs-on: ubuntu-latest
+    steps:
+      - name: First
+        run: echo "First"
+      - name: Send greeting
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.name != 'Executer' }}
+        env:
+          NAME: ${{ inputs.name }}
+        run: echo "Hello $NAME"
+  name_two:
+    name: Run Second Job
+    needs: name_one
+    if: ${{ github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Second
+        run: echo "Second"
