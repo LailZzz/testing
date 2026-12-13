@@ -35,11 +35,11 @@ OK
 Wrote XML report to coverage.xml
 ```
 
-Workflow виконує ті самі перевірки на GitHub-hosted runner з Python 3.12. Після push коміту `a1017f7` запуски `Python application` та `coverage` завершилися зі статусом `success`. Їхні сторінки доступні у вкладці [Actions](https://github.com/LailZzz/testing/actions). Workflow `Manual workflow` видно у списку, його конфігурація готова до ручного запуску.
+Workflow виконує ті самі перевірки на GitHub-hosted runner з Python 3.12. Після push коміту `a1017f7` запуски `Python application` та `coverage` завершилися зі статусом `success`. Також виконано [ручний запуск `Manual workflow` №1](https://github.com/LailZzz/testing/actions/runs/49125180840) зі значенням `Executer`: обидва jobs завершилися успішно, а крок `Send greeting` було пропущено. Переглянути запуски можна у вкладці [Actions](https://github.com/LailZzz/testing/actions).
 
 ### Скріншоти
 
-Скріншот вкладки Actions показує список workflow і два успішні запуски на коміті лабораторної:
+Скріншот вкладки Actions показує всі workflow та успішний ручний запуск:
 
 ![Список GitHub Actions workflow з успішними запусками](actions_runs.png)
 
@@ -47,7 +47,9 @@ Workflow виконує ті самі перевірки на GitHub-hosted runn
 
 ![Успішний запуск Python application у GitHub Actions](python_application_run.png)
 
-`Manual workflow` налаштований і присутній у списку, але його не запускав через ручну кнопку Actions у цій сесії. Для перевірки умови відкрий [Manual workflow](https://github.com/LailZzz/testing/actions/workflows/manual.yml) і запусти один раз із параметром `Executer` (крок привітання має бути пропущено).
+Ручний запуск `Manual workflow` зі стандартним параметром: перший job успішний, а крок привітання пропущений.
+
+![Ручний запуск: крок Send greeting пропущений](manual_workflow_run.png)
 
 ### Codecov
 
